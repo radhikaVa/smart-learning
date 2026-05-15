@@ -2,7 +2,7 @@
 import AuthButton from '@/app/components/auth/AuthButton'
 import AuthInput from '@/app/components/auth/AuthInput'
 import { authClient } from '@/lib/auth-client'
-import { redirect } from 'next/navigation'
+import { redirect, useRouter } from 'next/navigation'
 import React, { useEffect, useState } from 'react'
 import { useForm } from 'react-hook-form'
 
@@ -13,6 +13,7 @@ type SignInProps={
 
 const SignIn = () => {
   const [loading,setLoading]=useState(false);
+  const router=useRouter();
     //  const [email,setEmail]=useState("")
     //       const [password,setPassword]=useState("")
 const{
@@ -38,7 +39,8 @@ const onSubmit=async(data:SignInProps)=>{
             //redirect to the dashboard or sign in page
             console.log("Login success..!");
             setLoading(false);
-             redirect('/dashboard')
+            router.refresh();
+             router.push('/dashboard')
         },
         onError: (ctx) => {
             // display the error message

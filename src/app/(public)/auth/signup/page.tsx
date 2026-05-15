@@ -41,6 +41,7 @@ const response= await authClient.signUp.email({
         onSuccess: (ctx) => {
             //redirect to the dashboard or sign in page
             setLoading(false)
+            router.refresh();
              router.push('/dashboard')
         },
         onError: (ctx) => {

@@ -12,7 +12,18 @@ const Dashboard = async() => {
          redirect("/auth/signin")
     }
   return (
+    <>
     <div>Welcome {session.user.name}</div>
+    <div className="
+
+bg-white
+dark:bg-black
+text-black
+dark:text-white
+">
+  Theme Testing
+</div>
+</>
   )
 }
 
